@@ -5,7 +5,7 @@ source_repo: "CML-bitsize-labs"
 source_path: "labs/vrf/vrf-lab.md"
 ---
 
-VRF-lite lets one router keep several customers' routing tables completely separate, with nothing more than a few lines of config. In this lab I built two PE routers that carry two customers over a single LACP trunk, with OSPF in each VRF. The approach is the same one you would use on a real network: a minimal day-0 config to make the devices reachable, and everything else pushed from data.
+VRF-lite lets one router keep several customers' routing tables completely separate, with nothing more than a few lines of config. In this lab I built two PE routers that carry two customers over a single LACP trunk, with OSPF in each VRF. The approach is the same one you would use on a real network: a minimal day-0 config to make the devices reachable, and to prepare to automate the whole configs from data.
 
 # VRF-lite over an EtherChannel
 You will find all the labs in the Bitsize series on my Github, link to repo: [CML-bitsize-labs](https://github.com/dannebrob/CML-bitsize-labs/tree/main).
@@ -15,8 +15,7 @@ You will find all the labs in the Bitsize series on my Github, link to repo: [CM
 - Build a Layer 3 EtherChannel (LACP) between two routers and carry several VRFs over it
 - Run OSPF inside a VRF and use `ip ospf network point-to-point` on a /30 link
 - Use a management VRF so automation never loses access to the device
-- Split a config into day-0 (bootstrap) and intended state (YAML data + Jinja2 template)
-- Push, diff and validate config with Netmiko and Nornir
+- Split a config into day-0 (bootstrap) and intended state
 
 Learn more about VRF-lite in my CCNP notebook on github: [CCNP Study Notes](https://github.com/dannebrob/CCNP-study-notes)
 
@@ -62,7 +61,7 @@ Each PE needs two kinds of links. The management interface (`GigabitEthernet1`) 
 
 **Day-0 config (the bootstrap)**:
 
-The day-0 config only needs to make the device reachable over SSH. Everything else is left to automation.
+The day-0 config only needs to make the device reachable over SSH. Everything else is possible to automatate.
 
 ```
 hostname PE001
